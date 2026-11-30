@@ -1,3 +1,8 @@
+
+/* ========================================
+   Global Variables & Theme
+======================================== */
+
 :root {
     --background: #0e0d14;
     --surface: #191821;
@@ -7,6 +12,10 @@
     --text: #f4f4f5;
     --text-muted: #9a91aa;
 }
+
+/* ========================================
+   Global Styles
+======================================== */
 
 * {
     box-sizing: border-box;
@@ -31,6 +40,10 @@ body {
     padding: 32px;
 }
 
+/* ========================================
+   Main Application Layout
+======================================== */
+
 .app-container {
     width: 100%;
     max-width: 1400px;
@@ -48,6 +61,17 @@ body {
     padding: 20px;
     gap: 16px;
 }
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+}
+
+/* ========================================
+   Header & Logo
+======================================== */
 
 .app-header {
     display: flex;
@@ -73,6 +97,10 @@ body {
     color: var(--accent);
 }
 
+/* ========================================
+   Server Connection Status
+======================================== */
+
 .connection-status {
     display: flex;
     align-items: center;
@@ -91,14 +119,23 @@ body {
     height: 7px;
     background-color: #85818f;
     border-radius: 50%;
+    transition: background-color 0.2s ease;
 }
 
-.workspace {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 16px;
+/* Active server connection */
+
+.connection-status.online {
+    color: #4ade80;
 }
+
+.connection-status.online .status-dot {
+    background-color: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+
+/* ========================================
+   Video Layout & Streams
+======================================== */
 
 .video-container {
     display: grid;
@@ -121,6 +158,9 @@ body {
 
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 video {
@@ -146,146 +186,11 @@ video {
     font-weight: 500;
 }
 
-.controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+/* ========================================
+   Video Placeholders
+======================================== */
 
-    padding: 16px;
-
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-}
-
-button {
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-
-    padding: 12px 28px;
-
-    border: 1px solid transparent;
-    border-radius: 8px;
-
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-#startBtn {
-    background: var(--primary);
-    color: white;
-}
-
-#startBtn:hover:not(:disabled) {
-    background: #8b5cf6;
-}
-
-#nextBtn {
-    background: rgba(255, 255, 255, 0.07);
-    color: var(--text);
-}
-
-#stopBtn {
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-}
-
-#stopBtn:hover:not(:disabled) {
-    background: rgba(239, 68, 68, 0.25);
-}
-
-button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-/* Footer */
-
-.app-footer {
-    color: var(--text-muted);
-    font-size: 12px;
-    padding: 0 6px;
-}
-
-.app-footer p {
-    margin: 0;
-}
-
-@media (max-width: 700px) {
-    body {
-        padding: 12px;
-    }
-
-    .app-container {
-        padding: 12px;
-    }
-
-    .video-container {
-        grid-template-columns: 1fr;
-    }
-
-    .video-box {
-        min-height: 250px;
-    }
-
-    button {
-        padding: 10px 18px;
-    }
-}
-
-.video-box {
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-.video-box.speaking {
-    border-color: #4ade80;
-    box-shadow: 0 0 15px rgba(74, 222, 128, 0.15);
-}
-
-.controls button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.controls svg {
-    width: 18px;
-    height: 18px;
-    stroke-width: 1.8;
-}
-
-.icon-btn {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 12px;
-    border-radius: 10px;
-}
-
-.icon-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.12);
-}
-
-.control-divider {
-    width: 1px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.12);
-    margin: 0 4px;
-}
-
-.icon-btn.inactive {
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-    border-color: rgba(239, 68, 68, 0.2);
-}
-
-.icon-btn.inactive:hover:not(:disabled) {
-    background: rgba(239, 68, 68, 0.22);
-}
+/* Default avatar displayed before connecting */
 
 .video-placeholder {
     position: absolute;
@@ -312,24 +217,27 @@ button:disabled {
     stroke-width: 1.5;
 }
 
-.connection-status.online {
-    color: #4ade80;
+/* ========================================
+   Active Speaker Indicator
+======================================== */
+
+/* Green outline when microphone activity is detected */
+
+.video-box.speaking {
+    border-color: #4ade80;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.15);
 }
 
-.connection-status.online .status-dot {
-    background-color: #4ade80;
-    box-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
-}
-
-.status-dot {
-    transition: background-color 0.2s ease;
-}
+/* ========================================
+   Matchmaking & Search Animation
+======================================== */
 
 .search-animation {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+
     display: none;
     flex-direction: column;
     align-items: center;
@@ -359,10 +267,169 @@ button:disabled {
     }
 }
 
+/* Replace the default avatar while searching */
+
 .video-box.searching .search-animation {
     display: flex;
 }
 
 .video-box.searching .video-placeholder {
     display: none;
+}
+
+/* ========================================
+   Control Bar & General Button Styles
+======================================== */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 12px 28px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.controls svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.control-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 0 4px;
+}
+
+/* ========================================
+   Matchmaking Buttons
+======================================== */
+
+/* Start button */
+
+#startBtn {
+    background: var(--primary);
+    color: white;
+}
+
+#startBtn:hover:not(:disabled) {
+    background: #8b5cf6;
+}
+
+/* Next button */
+
+#nextBtn {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+}
+
+/* Stop button */
+
+#stopBtn {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+#stopBtn:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+/* ========================================
+   Microphone & Camera Controls
+======================================== */
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.icon-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Muted microphone or disabled camera */
+
+.icon-btn.inactive {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.icon-btn.inactive:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.22);
+}
+
+/* ========================================
+   Footer & Status Messages
+======================================== */
+
+.app-footer {
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 0 6px;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .app-container {
+        padding: 12px;
+    }
+
+    .video-container {
+        grid-template-columns: 1fr;
+    }
+
+    .video-box {
+        min-height: 250px;
+    }
+
+    button {
+        padding: 10px 18px;
+    }
 }
