@@ -44,4 +44,10 @@ function createPeerConnection() {
     peerConnection.ontrack = (event) => {
         strangerVideo.srcObject = event.streams[0];
     };
+    peerConnection.onicecandidate = (event) => {
+    if (event.candidate) {
+        console.log("Sending candidate");
+        socket.emit("ice_candidate", { to: partnerId, candidate: event.candidate });
+    }
+};
 }

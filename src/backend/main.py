@@ -55,9 +55,14 @@ def handle_offer(data):
 def handle_answer(data):
     emit("answer", {"answer": data["answer"]}, to=data["to"])
 
+#relays an ICE candidate from one user to another
+@socketio.on("ice_candidate")
+def handle_ice_candidate(data):
+    emit("ice_candidate", {"candidate": data["candidate"]}, to=data["to"])
+
 @app.route('/api/ping')
 def ping():
     return {"message": "Python received your request!", "status": "online"}
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True)
+    socketio.run(app, allow_unsafe_werkzeug=True)

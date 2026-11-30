@@ -20,17 +20,26 @@ socket.on("matched", async (data) => {
     }
 });
 
+//listen for an ICE candidate
+socket.on("ice_candidate", async (data) => {
+    console.log("Got a candidate");
+    await peerConnection.addIceCandidate(data.candidate);
+});
+
 //listens for another user offering a connection
 socket.on("offer", async (data) => {
     partnerId = data.from;
 
     await peerConnection.setRemoteDescription(data.offer);
-    // TODO: create an answer (hint: peerConnection.createAnswer(), mirrors createOffer)
     const answer = await peerConnection.createAnswer();
-    // TODO: set it as your local description (same call the caller used)
     await peerConnection.setLocalDescription(answer);
-    // TODO: socket.emit("answer", { to: partnerId, answer: <your answer> })
     socket.emit("answer", {to: partnerId, answer: answer});
+});
+
+//caller waits for an answer from callee, init peer connection
+socket.on("answer", async (data) => {
+    await peerConnection.setRemoteDescription(data.answer);
+    console.log("Handshake state:", peerConnection.signalingState);
 });
 
 
