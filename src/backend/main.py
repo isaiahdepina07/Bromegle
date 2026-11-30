@@ -15,10 +15,6 @@ waiting = None
 def index():
     return render_template('index.html')
 
-# serve a silly little test url
-@app.route('/hello')
-def helloWorld():
-    return "<p>Hello, World! penis</p>"
 
 #listen for connections
 @socketio.on('connect')
