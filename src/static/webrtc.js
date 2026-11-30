@@ -32,12 +32,12 @@ function stopCamera() {
 //put two users together in a p2p connection
 function createPeerConnection() {
     peerConnection = new RTCPeerConnection({
-        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+        iceServers: [{urls: "stun:stun.l.google.com:19302"}]
     });
 
     const tracks = localStream.getTracks();
 
-    tracks.forEach((track) =>  {
+    tracks.forEach((track) => {
         peerConnection.addTrack(track, localStream);
     });
 
@@ -45,9 +45,16 @@ function createPeerConnection() {
         strangerVideo.srcObject = event.streams[0];
     };
     peerConnection.onicecandidate = (event) => {
-    if (event.candidate) {
-        console.log("Sending candidate");
-        socket.emit("ice_candidate", { to: partnerId, candidate: event.candidate });
-    }
-};
+        if (event.candidate) {
+            console.log("Sending candidate");
+            socket.emit("ice_candidate", {to: partnerId, candidate: event.candidate});
+        }
+    };
 }
+function closePeerConnection() {
+        if (peerConnection) {
+            peerConnection.close()
+            peerConnection = null;
+        }
+        strangerVideo.srcObject = null;
+    }
