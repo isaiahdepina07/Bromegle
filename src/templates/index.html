@@ -3,10 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bromegle - Random Video Chat</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <title>Bromegle</title>
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
+
+    <header>
+        <h1>Bromegle</h1>
+        <p>Connect with strangers around the world!</p>
+    </header>
+
+    <main>
+        <section class="video-container">
+            <div class="video-box">
+                <h2>Stranger</h2>
+                <video id="strangerVideo" autoplay playsinline></video>
+            </div>
+
+            <div class="video-box">
+                <h2>You</h2>
+                <video id="myVideo" autoplay muted playsinline></video>
+            </div>
+        </section>
+
+        <section class="controls">
+            <button id="startBtn">Start</button>
+            <button id="nextBtn" disabled>Next</button>
+            <button id="stopBtn" disabled>Stop</button>
+        </section>
+
+        <p id="status">Click Start to begin chatting!</p>
+    </main>
+
+    <script src="../static/webrtc.js"></script>
+    <script src="../static/script.js"></script>
 
 </body>
 </html>
