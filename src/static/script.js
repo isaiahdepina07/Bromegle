@@ -1,6 +1,39 @@
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const statusText = document.getElementById("status");
+const socket = io();
+
+//listen for serverside matching of two users
+let partnerId = null;
+
+//listen for a match
+socket.on("matched", async (data) => {
+    partnerId = data.partner;
+    console.log("Matched with:", data.partner, "| I am the caller:", data.initiator);
+    statusText.textContent = "Matched with a stranger!";
+
+    //initiator sends offer for a p2p connection to other user
+    if (data.initiator) {
+        const offer = await peerConnection.createOffer();
+        await peerConnection.setLocalDescription(offer);
+        socket.emit("offer", { to: partnerId, offer: offer });
+    }
+});
+
+//listens for another user offering a connection
+socket.on("offer", async (data) => {
+    partnerId = data.from;
+
+    await peerConnection.setRemoteDescription(data.offer);
+    // TODO: create an answer (hint: peerConnection.createAnswer(), mirrors createOffer)
+    const answer = await peerConnection.createAnswer();
+    // TODO: set it as your local description (same call the caller used)
+    await peerConnection.setLocalDescription(answer);
+    // TODO: socket.emit("answer", { to: partnerId, answer: <your answer> })
+    socket.emit("answer", {to: partnerId, answer: answer});
+});
+
+
 
 startBtn.addEventListener("click", async () => {
     startBtn.disabled = true;
@@ -10,6 +43,8 @@ startBtn.addEventListener("click", async () => {
     if (localStream) {
         stopBtn.disabled = false;
         statusText.textContent = "Camera and microphone ready!";
+        createPeerConnection();
+        socket.emit("find_partner"); //ask server for a partner
     } else {
         startBtn.disabled = false;
         statusText.textContent = "Unable to access camera or microphone.";

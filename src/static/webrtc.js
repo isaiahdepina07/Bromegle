@@ -1,4 +1,6 @@
 const localVideo = document.getElementById("myVideo");
+const strangerVideo = document.getElementById("strangerVideo");
+let peerConnection = null;
 
 let localStream = null;
 
@@ -25,4 +27,21 @@ function stopCamera() {
         localStream = null;
         localVideo.srcObject = null;
     }
+}
+
+//put two users together in a p2p connection
+function createPeerConnection() {
+    peerConnection = new RTCPeerConnection({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+    });
+
+    const tracks = localStream.getTracks();
+
+    tracks.forEach((track) =>  {
+        peerConnection.addTrack(track, localStream);
+    });
+
+    peerConnection.ontrack = (event) => {
+        strangerVideo.srcObject = event.streams[0];
+    };
 }
