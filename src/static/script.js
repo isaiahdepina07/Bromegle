@@ -63,9 +63,13 @@ startBtn.addEventListener("click", async () => {
 
 stopBtn.addEventListener("click", () => {
     stopCamera();
+    closePeerConnection();
+    partnerId = null;
 
     startBtn.disabled = false;
     stopBtn.disabled = true;
+
+
 
     statusText.textContent = "Camera and microphone stopped.";
 });
