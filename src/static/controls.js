@@ -63,3 +63,19 @@ socket.on("connect", updateConnectionStatus);
 socket.on("disconnect", updateConnectionStatus);
 
 updateConnectionStatus();
+
+const strangerBox = strangerVideo.closest(".video-box");
+
+function showSearching() {
+    strangerBox.classList.add("searching");
+}
+
+function hideSearching() {
+    strangerBox.classList.remove("searching");
+}
+
+socket.on("matched", hideSearching);
+
+socket.on("disconnect", hideSearching);
+
+stopBtn.addEventListener("click", hideSearching);

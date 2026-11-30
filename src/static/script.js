@@ -53,6 +53,7 @@ startBtn.addEventListener("click", async () => {
         stopBtn.disabled = false;
         statusText.textContent = "Camera and microphone ready!";
         createPeerConnection();
+        showSearching();
         socket.emit("find_partner"); //ask server for a partner
     } else {
         startBtn.disabled = false;
