@@ -1,16 +1,67 @@
-# This is a sample Python script.
+from flask import Flask, render_template, request
+from flask_socketio import SocketIO, emit
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+#init flask
+app = Flask(__name__, template_folder='../templates', static_folder='../static')
+#define a key (necessary just to start it, not important right now)
+app.config['SECRET_KEY'] = 'secret!'
+#make a socket
+socketio = SocketIO(app)
+#define a variable that tracks a queue of waiting users
+waiting = None
+
+# serve index.html to user
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+# serve a silly little test url
+@app.route('/hello')
+def helloWorld():
+    return "<p>Hello, World! penis</p>"
+
+#listen for connections
+@socketio.on('connect')
+def handle_connect():
+    print("Someone connected!")
+
+# listen for chat messages
+@socketio.on('chat_message')
+def handle_message(data):
+    print(f"Python received: {data}")
+    # Broadcast that message out to ALL connected browsers
+    emit('new_message', data, broadcast=True)
+
+#listen for people who need a partner
+@socketio.on('find_partner')
+def handle_find_partner():
+    global waiting
+
+    #grab the user
+    user = request.sid
+    print(f"{request.sid} wants a partner")
+
+    if waiting is None:
+        waiting = user
+        print(f"{user} is waiting")
+    else:
+        print(f"matched {user} with {waiting}")
+        emit("matched", {"partner": user, "initiator": True}, to=waiting)
+        emit("matched", {"partner": waiting, "initiator": False}, to=user)
+        waiting = None
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+@socketio.on("offer")
+def handle_offer(data):
+    emit("offer", {"from": request.sid, "offer": data["offer"]}, to=data["to"])
 
+@socketio.on("answer")
+def handle_answer(data):
+    emit("answer", {"answer": data["answer"]}, to=data["to"])
 
-# Press the green button in the gutter to run the script.
+@app.route('/api/ping')
+def ping():
+    return {"message": "Python received your request!", "status": "online"}
+
 if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    socketio.run(app, debug=True)
