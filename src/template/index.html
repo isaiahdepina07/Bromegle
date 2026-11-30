@@ -1,39 +1,61 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bromegle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Bromegle</h1>
-        <p>Connect with strangers around the world!</p>
-    </header>
+    <div class="app-container">
 
-    <main>
-        <section class="video-container">
-            <div class="video-box">
-                <h2>Stranger</h2>
-                <video id="strangerVideo" autoplay playsinline></video>
+        <header class="app-header">
+            <a href="#" class="logo">
+                bro<span>megle.</span>
+            </a>
+
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                Offline
             </div>
+        </header>
 
-            <div class="video-box">
-                <h2>You</h2>
-                <video id="myVideo" autoplay muted playsinline></video>
-            </div>
-        </section>
+        <main class="workspace">
 
-        <section class="controls">
-            <button id="startBtn">Start</button>
-            <button id="nextBtn" disabled>Next</button>
-            <button id="stopBtn" disabled>Stop</button>
-        </section>
+            <section class="video-container">
 
-        <p id="status">Click Start to begin chatting!</p>
-    </main>
+                <div class="video-box">
+                    <video id="strangerVideo" autoplay playsinline></video>
+                    <span class="video-label">Stranger</span>
+                </div>
+
+                <div class="video-box">
+                    <video id="myVideo" autoplay muted playsinline></video>
+                    <span class="video-label">You</span>
+                </div>
+
+            </section>
+
+            <section class="controls">
+                <button id="startBtn">Start</button>
+                <button id="nextBtn" disabled>Next</button>
+                <button id="stopBtn" disabled>Stop</button>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p id="status">Ready to connect</p>
+        </footer>
+
+    </div>
 
     <script src="../static/webrtc.js"></script>
     <script src="../static/script.js"></script>
