@@ -324,3 +324,45 @@ button:disabled {
 .status-dot {
     transition: background-color 0.2s ease;
 }
+
+.search-animation {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+}
+
+.search-animation p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.video-box.searching .search-animation {
+    display: flex;
+}
+
+.video-box.searching .video-placeholder {
+    display: none;
+}
