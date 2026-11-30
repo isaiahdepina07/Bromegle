@@ -7,6 +7,7 @@
     <title>Bromegle</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -17,37 +18,70 @@
     <div class="app-container">
 
         <header class="app-header">
-            <a href="#" class="logo">
+            <a href="home.html" class="logo">
                 bro<span>megle.</span>
             </a>
 
-            <div class="connection-status">
+            <div class="connection-status" id="connectionStatus">
                 <span class="status-dot"></span>
-                Offline
+                <span id="connectionText">Offline</span>
             </div>
         </header>
 
         <main class="workspace">
 
-            <section class="video-container">
+    <section class="video-container">
 
-                <div class="video-box">
-                    <video id="strangerVideo" autoplay playsinline></video>
-                    <span class="video-label">Stranger</span>
-                </div>
+    <div class="video-box">
+        <div class="video-placeholder">
+            <i data-lucide="user-round"></i>
+        </div>
 
-                <div class="video-box">
-                    <video id="myVideo" autoplay muted playsinline></video>
-                    <span class="video-label">You</span>
-                </div>
+        <video id="strangerVideo" autoplay playsinline></video>
+        <span class="video-label">Stranger</span>
+    </div>
 
-            </section>
+    <div class="video-box">
+        <div class="video-placeholder">
+            <i data-lucide="user-round"></i>
+        </div>
 
-            <section class="controls">
-                <button id="startBtn">Start</button>
-                <button id="nextBtn" disabled>Next</button>
-                <button id="stopBtn" disabled>Stop</button>
-            </section>
+        <video id="myVideo" autoplay muted playsinline></video>
+        <span class="video-label">You</span>
+    </div>
+
+    </section>
+
+        <section class="controls">
+
+            <button id="micBtn" class="icon-btn"
+                title="Microphone" aria-label="Microphone" disabled>
+                <i data-lucide="mic"></i>
+            </button>
+
+            <button id="cameraBtn" class="icon-btn"
+                title="Camera" aria-label="Camera" disabled>
+                <i data-lucide="video"></i>
+            </button>
+
+    <div class="control-divider"></div>
+
+        <button id="startBtn">
+            <i data-lucide="play"></i>
+            Start
+        </button>
+
+        <button id="nextBtn" disabled>
+            <i data-lucide="skip-forward"></i>
+            Next
+        </button>
+
+        <button id="stopBtn" disabled>
+            <i data-lucide="phone-off"></i>
+            Stop
+        </button>
+
+    </section>
 
         </main>
 
@@ -60,6 +94,11 @@
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="../static/webrtc.js"></script>
     <script src="../static/script.js"></script>
+    <script src="../static/controls.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
 
 </body>
 </html>
